@@ -1,0 +1,176 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  STUDENT
+  TEACHER
+  ADMIN
+}
+
+enum SubmissionStatus {
+  SUBMITTED
+  IN_REVIEW
+  ACCEPTED
+  REVISION
+}
+
+enum QuestionType {
+  SINGLE
+  MULTI
+  OPEN
+  MATCH
+}
+
+model User {
+  id           String         @id @default(cuid())
+  email        String         @unique
+  name         String
+  passwordHash String
+  role         Role           @default(STUDENT)
+  group        String?
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  submissions  Submission[]
+  uploads      MediaFile[]    @relation("Uploader")
+}
+
+model Course {
+  id          String    @id @default(cuid())
+  title       String
+  description String?
+  order       Int       @default(0)
+  chapters    Chapter[]
+}
+
+model Chapter {
+  id          String     @id @default(cuid())
+  courseId    String
+  course      Course     @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  order       Int        @default(0)
+  topics      Topic[]
+  practices   Practice[]
+  tests       Test[]
+}
+
+model Topic {
+  id          String         @id @default(cuid())
+  chapterId   String
+  chapter     Chapter        @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  title       String
+  slug        String?
+  order       Int            @default(0)
+  isPublished Boolean        @default(true)
+  blocks      ContentBlock[]
+  practices   Practice[]
+}
+
+model ContentBlock {
+  id          String      @id @default(cuid())
+  topicId     String
+  topic       Topic       @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  type        String
+  title       String?
+  body        String?
+  mediaId     String?
+  media       MediaFile?  @relation("BlockMedia", fields: [mediaId], references: [id], onDelete: SetNull)
+  order       Int         @default(0)
+  isPublished Boolean     @default(true)
+}
+
+model Practice {
+  id          String          @id @default(cuid())
+  chapterId   String?
+  chapter     Chapter?        @relation(fields: [chapterId], references: [id], onDelete: SetNull)
+  topicId     String?
+  topic       Topic?          @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  title       String
+  description String
+  criteria    String?
+  order       Int             @default(0)
+  isPublished Boolean         @default(true)
+  files       PracticeFile[]
+  submissions Submission[]
+}
+
+model PracticeFile {
+  id         String    @id @default(cuid())
+  practiceId String
+  practice   Practice  @relation(fields: [practiceId], references: [id], onDelete: Cascade)
+  fileId     String
+  file       MediaFile @relation("PracticeFile", fields: [fileId], references: [id], onDelete: Cascade)
+}
+
+model Test {
+  id          String        @id @default(cuid())
+  chapterId   String?
+  chapter     Chapter?      @relation(fields: [chapterId], references: [id], onDelete: SetNull)
+  title       String
+  description String?
+  order       Int           @default(0)
+  isPublished Boolean       @default(true)
+  questions   Question[]
+  submissions Submission[]
+}
+
+model Question {
+  id       String       @id @default(cuid())
+  testId   String
+  test     Test         @relation(fields: [testId], references: [id], onDelete: Cascade)
+  type     QuestionType
+  prompt   String
+  options  String?
+  correct  String?
+  points   Int          @default(1)
+  order    Int          @default(0)
+}
+
+model Submission {
+  id         String           @id @default(cuid())
+  userId     String
+  user       User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  practiceId String?
+  practice   Practice?        @relation(fields: [practiceId], references: [id], onDelete: Cascade)
+  testId     String?
+  test       Test?            @relation(fields: [testId], references: [id], onDelete: Cascade)
+  status     SubmissionStatus @default(SUBMITTED)
+  comment    String?
+  grade      Int?
+  maxGrade   Int?
+  score      Int?
+  maxScore   Int?
+  answers    String?
+  createdAt  DateTime         @default(now())
+  updatedAt  DateTime         @updatedAt
+  files      SubmissionFile[]
+}
+
+model SubmissionFile {
+  id           String     @id @default(cuid())
+  submissionId String
+  submission   Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  fileId       String
+  file         MediaFile  @relation("SubmissionFile", fields: [fileId], references: [id], onDelete: Cascade)
+}
+
+model MediaFile {
+  id             String           @id @default(cuid())
+  filename       String
+  storedName     String
+  mimeType       String
+  size           Int
+  kind           String
+  uploaderId     String?
+  uploader       User?            @relation("Uploader", fields: [uploaderId], references: [id], onDelete: SetNull)
+  practiceFiles  PracticeFile[]    @relation("PracticeFile")
+  submissionFiles SubmissionFile[] @relation("SubmissionFile")
+  blocks         ContentBlock[]   @relation("BlockMedia")
+  createdAt      DateTime         @default(now())
+}
