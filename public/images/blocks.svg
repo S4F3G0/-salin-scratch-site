@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300">
+  <g stroke-linejoin="round">
+    <!-- движение -->
+    <path d="M28 26 L80 26 Q100 10 120 26 L172 26 L172 72 Q172 80 164 80 L36 80 Q28 80 28 72 Z" fill="#4C97FF" stroke="#2F6FD0" stroke-width="4"/>
+    <path d="M52 46 L88 46 L100 36 L100 56 L88 46 L52 46 Z" fill="#ffffff" opacity="0.9"/>
+    <!-- управление -->
+    <path d="M28 118 L80 118 Q100 102 120 118 L172 118 L172 164 Q172 172 164 172 L36 172 Q28 172 28 164 Z" fill="#FF8C1A" stroke="#D96F0B" stroke-width="4"/>
+    <path d="M100 128 a12 12 0 1 1 -0.1 0 Z M100 134 v10" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+    <!-- внешность -->
+    <path d="M28 210 L80 210 Q100 194 120 210 L172 210 L172 256 Q172 264 164 264 L36 264 Q28 264 28 256 Z" fill="#9966FF" stroke="#7A4DE0" stroke-width="4"/>
+    <circle cx="92" cy="236" r="9" fill="#ffffff" opacity="0.9"/>
+    <path d="M108 240 L130 226 L130 254 Z" fill="#ffffff" opacity="0.9"/>
+    <!-- операторы -->
+    <path d="M28 292 L80 292 Q100 276 120 292 L172 292 L172 338 Q172 346 164 346 L36 346 Q28 346 28 338 Z" fill="#59C059" stroke="#3E9B3E" stroke-width="4"/>
+    <path d="M84 312 L100 300 L116 312 L116 330 L100 318 L84 330 Z" fill="#ffffff" opacity="0.9"/>
+  </g>
+</svg>

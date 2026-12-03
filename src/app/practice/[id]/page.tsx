@@ -7,7 +7,7 @@ import PageHeader from "@/components/PageHeader";
 import Badge from "@/components/Badge";
 import Markdown from "@/components/Markdown";
 import { submitPractice } from "@/lib/actions/submissions";
-import { formatDate, statusLabel } from "@/lib/utils";
+import { formatDate, statusLabel, statusTone } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -40,7 +40,7 @@ export default async function PracticeDetailPage({
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/practice" className="text-sm text-blue-700 hover:underline">← Практика</Link>
+        <Link href="/practice" className="text-sm font-medium text-scratch-motion hover:underline">← Практика</Link>
         <PageHeader title={practice.title} description={practice.description} />
         <div className="text-sm text-slate-500">
           {practice.chapter ? `Глава: ${practice.chapter.title}` : null}
@@ -65,7 +65,7 @@ export default async function PracticeDetailPage({
           <ul className="space-y-2 text-sm">
             {practice.files.map((item) => (
               <li key={item.id}>
-                <a href={`/api/files/${item.file.id}`} className="text-blue-700 hover:underline">
+                <a href={`/api/files/${item.file.id}`} className="font-medium text-scratch-motion hover:underline">
                   {item.file.filename}
                 </a>
                 <span className="ml-2 text-slate-400">{Math.round(item.file.size / 1024)} КБ</span>
@@ -84,21 +84,21 @@ export default async function PracticeDetailPage({
               <span className="mb-1 block font-medium">Файлы проекта (.sb3, скриншоты, видео, PDF)</span>
               <input name="files" type="file" multiple className="w-full rounded border px-3 py-2" />
             </label>
-            <button className="rounded bg-slate-900 px-4 py-2 text-white hover:bg-slate-700">Отправить работу</button>
+            <button className="rounded-lg bg-gradient-to-r from-scratch-control to-scratch-sound px-5 py-2.5 font-medium text-white shadow-sm transition hover:opacity-90">Отправить работу</button>
           </form>
         </Card>
       ) : null}
 
       {!user ? (
         <Card>
-          <p className="text-sm text-slate-600">Чтобы сдать работу, <Link href="/login" className="text-blue-700 hover:underline">войдите</Link> или <Link href="/register" className="text-blue-700 hover:underline">зарегистрируйтесь</Link>.</p>
+          <p className="text-sm text-slate-600">Чтобы сдать работу, <Link href="/login" className="font-medium text-scratch-motion hover:underline">войдите</Link> или <Link href="/register" className="font-medium text-scratch-motion hover:underline">зарегистрируйтесь</Link>.</p>
         </Card>
       ) : null}
 
       {isTeacher ? (
         <Card>
           <h2 className="mb-2 font-semibold">Для преподавателя</h2>
-          <Link href={`/admin/practice/${practice.id}`} className="text-blue-700 hover:underline">Открыть в админке</Link>
+          <Link href={`/admin/practice/${practice.id}`} className="font-medium text-scratch-motion hover:underline">Открыть в админке</Link>
         </Card>
       ) : null}
 
@@ -110,13 +110,13 @@ export default async function PracticeDetailPage({
               <li key={submission.id} className="rounded border p-3">
                 <div className="flex items-center justify-between gap-3">
                   <span>{formatDate(submission.createdAt)}</span>
-                  <Badge>{statusLabel(submission.status)}</Badge>
+                  <Badge tone={statusTone(submission.status)}>{statusLabel(submission.status)}</Badge>
                 </div>
                 {submission.grade !== null ? <div className="mt-1">Оценка: {submission.grade}{submission.maxGrade ? `/${submission.maxGrade}` : ""}</div> : null}
                 {submission.comment ? <div className="mt-1 text-slate-600">Комментарий: {submission.comment}</div> : null}
                 <div className="mt-2 flex flex-wrap gap-2">
                   {submission.files.map((item: any) => (
-                    <a key={item.id} href={`/api/files/${item.file.id}`} className="text-blue-700 hover:underline">
+                    <a key={item.id} href={`/api/files/${item.file.id}`} className="font-medium text-scratch-motion hover:underline">
                       {item.file.filename}
                     </a>
                   ))}

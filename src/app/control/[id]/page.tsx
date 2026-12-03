@@ -6,7 +6,7 @@ import Card from "@/components/Card";
 import PageHeader from "@/components/PageHeader";
 import Badge from "@/components/Badge";
 import { submitTest } from "@/lib/actions/submissions";
-import { formatDate, parseJson, questionTypeLabel, statusLabel } from "@/lib/utils";
+import { formatDate, parseJson, questionTypeLabel, questionTypeTone, statusLabel, statusTone } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -38,7 +38,7 @@ export default async function TestPage({
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/control" className="text-sm text-blue-700 hover:underline">← Контроль</Link>
+        <Link href="/control" className="text-sm font-medium text-scratch-looks hover:underline">← Контроль</Link>
         <PageHeader title={test.title} description={test.description || undefined} />
         <div className="text-sm text-slate-500">
           {test.chapter ? `Глава: ${test.chapter.title}` : null} · {test.questions.length} вопросов
@@ -60,7 +60,7 @@ export default async function TestPage({
                 <div key={question.id} className="rounded border p-4">
                   <div className="mb-2 flex items-center gap-2">
                     <Badge>{index + 1}</Badge>
-                    <Badge>{questionTypeLabel(question.type)}</Badge>
+                    <Badge tone={questionTypeTone(question.type)}>{questionTypeLabel(question.type)}</Badge>
                     <span className="text-sm text-slate-500">{question.points} б.</span>
                   </div>
                   <p className="mb-3 font-medium">{question.prompt}</p>
@@ -93,21 +93,21 @@ export default async function TestPage({
                 </div>
               );
             })}
-            <button className="rounded bg-slate-900 px-4 py-2 text-white hover:bg-slate-700">Отправить тест</button>
+            <button className="rounded-lg bg-gradient-to-r from-scratch-looks to-scratch-sound px-5 py-2.5 font-medium text-white shadow-sm transition hover:opacity-90">Отправить тест</button>
           </form>
         </Card>
       ) : null}
 
       {!user ? (
         <Card>
-          <p className="text-sm text-slate-600">Чтобы пройти тест, <Link href="/login" className="text-blue-700 hover:underline">войдите</Link> или <Link href="/register" className="text-blue-700 hover:underline">зарегистрируйтесь</Link>.</p>
+          <p className="text-sm text-slate-600">Чтобы пройти тест, <Link href="/login" className="font-medium text-scratch-motion hover:underline">войдите</Link> или <Link href="/register" className="font-medium text-scratch-motion hover:underline">зарегистрируйтесь</Link>.</p>
         </Card>
       ) : null}
 
       {isTeacher ? (
         <Card>
           <h2 className="mb-2 font-semibold">Для преподавателя</h2>
-          <Link href={`/admin/tests/${test.id}`} className="text-blue-700 hover:underline">Открыть в админке</Link>
+          <Link href={`/admin/tests/${test.id}`} className="font-medium text-scratch-motion hover:underline">Открыть в админке</Link>
         </Card>
       ) : null}
 
@@ -119,7 +119,7 @@ export default async function TestPage({
               <li key={submission.id} className="rounded border p-3">
                 <div className="flex items-center justify-between gap-3">
                   <span>{formatDate(submission.createdAt)}</span>
-                  <Badge>{statusLabel(submission.status)}</Badge>
+                  <Badge tone={statusTone(submission.status)}>{statusLabel(submission.status)}</Badge>
                 </div>
                 {submission.score !== null ? <div className="mt-1">Автооценка: {submission.score}/{submission.maxScore}</div> : null}
                 {submission.grade !== null ? <div className="mt-1">Оценка: {submission.grade}{submission.maxGrade ? `/${submission.maxGrade}` : ""}</div> : null}

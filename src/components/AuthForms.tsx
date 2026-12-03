@@ -20,7 +20,7 @@ export function LoginForm() {
         <span className="mb-1 block font-medium">Пароль</span>
         <input name="password" type="password" required className="w-full rounded border px-3 py-2" />
       </label>
-      <button disabled={pending} className="w-full rounded bg-slate-900 px-4 py-2 text-white hover:bg-slate-700 disabled:opacity-60">
+      <button disabled={pending} className="w-full rounded-lg bg-gradient-to-r from-scratch-motion to-scratch-looks px-4 py-2.5 font-medium text-white shadow-sm transition hover:opacity-90 disabled:opacity-60">
         {pending ? "Вход…" : "Войти"}
       </button>
       <p className="text-sm text-slate-500">
@@ -52,7 +52,7 @@ export function RegisterForm() {
         <span className="mb-1 block font-medium">Пароль</span>
         <input name="password" type="password" minLength={6} required className="w-full rounded border px-3 py-2" />
       </label>
-      <button disabled={pending} className="w-full rounded bg-slate-900 px-4 py-2 text-white hover:bg-slate-700 disabled:opacity-60">
+      <button disabled={pending} className="w-full rounded-lg bg-gradient-to-r from-scratch-control to-scratch-sound px-4 py-2.5 font-medium text-white shadow-sm transition hover:opacity-90 disabled:opacity-60">
         {pending ? "Регистрация…" : "Создать аккаунт"}
       </button>
       <p className="text-sm text-slate-500">

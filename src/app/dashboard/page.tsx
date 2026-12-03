@@ -6,7 +6,7 @@ import Card from "@/components/Card";
 import PageHeader from "@/components/PageHeader";
 import Badge from "@/components/Badge";
 import EmptyState from "@/components/EmptyState";
-import { formatDate, statusLabel } from "@/lib/utils";
+import { formatDate, statusLabel, statusTone } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -25,9 +25,9 @@ export default async function DashboardPage() {
       <PageHeader title={`Кабинет: ${user.name}`} description={user.group ? `Группа: ${user.group}` : undefined} />
 
       <div className="grid gap-4 md:grid-cols-3">
-        <Card><div className="text-2xl font-bold">{submissions.length}</div><div className="text-slate-500">сдано работ</div></Card>
-        <Card><div className="text-2xl font-bold">{submissions.filter((s) => s.status === "ACCEPTED").length}</div><div className="text-slate-500">принято</div></Card>
-        <Card><div className="text-2xl font-bold">{submissions.filter((s) => s.status === "REVISION").length}</div><div className="text-slate-500">на доработку</div></Card>
+        <Card className="border-t-4 border-t-scratch-motion"><div className="text-2xl font-bold text-scratch-motion">{submissions.length}</div><div className="text-slate-500">сдано работ</div></Card>
+        <Card className="border-t-4 border-t-scratch-operators"><div className="text-2xl font-bold text-scratch-operators">{submissions.filter((s) => s.status === "ACCEPTED").length}</div><div className="text-slate-500">принято</div></Card>
+        <Card className="border-t-4 border-t-scratch-control"><div className="text-2xl font-bold text-scratch-control">{submissions.filter((s) => s.status === "REVISION").length}</div><div className="text-slate-500">на доработку</div></Card>
       </div>
 
       <Card>
@@ -40,8 +40,8 @@ export default async function DashboardPage() {
               return (
                 <li key={submission.id} className="rounded border p-3">
                   <div className="flex items-center justify-between gap-3">
-                    <Link href={href} className="font-medium text-blue-700 hover:underline">{title}</Link>
-                    <Badge>{statusLabel(submission.status)}</Badge>
+                    <Link href={href} className="font-medium text-scratch-motion hover:underline">{title}</Link>
+                    <Badge tone={statusTone(submission.status)}>{statusLabel(submission.status)}</Badge>
                   </div>
                   <div className="mt-1 text-xs text-slate-500">{formatDate(submission.createdAt)}</div>
                   {submission.score !== null ? <div className="mt-1 text-sm">Автооценка: {submission.score}/{submission.maxScore}</div> : null}

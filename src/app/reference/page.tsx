@@ -1,6 +1,7 @@
 import Card from "@/components/Card";
 import PageHeader from "@/components/PageHeader";
 import Markdown from "@/components/Markdown";
+import { chapterAccent } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -33,32 +34,38 @@ export default function ReferencePage() {
       <Card>
         <h2 className="mb-4 text-lg font-semibold">Глоссарий</h2>
         <div className="grid gap-3 md:grid-cols-2">
-          {glossary.map(([term, definition]) => (
-            <div key={term} className="rounded border p-3">
-              <div className="font-medium">{term}</div>
-              <div className="text-sm text-slate-600">{definition}</div>
-            </div>
-          ))}
+          {glossary.map(([term, definition], index) => {
+            const accent = chapterAccent(index);
+            return (
+              <div key={term} className={`rounded-lg border border-l-4 bg-slate-50/60 p-3 ${accent.bar}`}>
+                <div className="font-medium text-slate-800">{term}</div>
+                <div className="text-sm text-slate-600">{definition}</div>
+              </div>
+            );
+          })}
         </div>
       </Card>
 
       <Card>
         <h2 className="mb-4 text-lg font-semibold">Частые вопросы</h2>
         <div className="space-y-3">
-          {faq.map(([question, answer]) => (
-            <div key={question}>
-              <div className="font-medium">{question}</div>
-              <Markdown>{answer}</Markdown>
-            </div>
-          ))}
+          {faq.map(([question, answer], index) => {
+            const accent = chapterAccent(index + 2);
+            return (
+              <div key={question} className={`rounded-lg border-l-4 bg-slate-50/60 p-3 ${accent.bar}`}>
+                <div className="font-medium">{question}</div>
+                <Markdown>{answer}</Markdown>
+              </div>
+            );
+          })}
         </div>
       </Card>
 
       <Card>
         <h2 className="mb-4 text-lg font-semibold">Полезные ссылки</h2>
         <ul className="list-disc space-y-1 pl-5 text-sm">
-          <li><a className="text-blue-700 hover:underline" href="https://scratch.mit.edu" target="_blank" rel="noreferrer">scratch.mit.edu</a> — официальный сайт Scratch</li>
-          <li><a className="text-blue-700 hover:underline" href="https://scratch-ru.info" target="_blank" rel="noreferrer">scratch-ru.info</a> — русскоязычное сообщество</li>
+          <li><a className="font-medium text-scratch-motion hover:underline" href="https://scratch.mit.edu" target="_blank" rel="noreferrer">scratch.mit.edu</a> — официальный сайт Scratch</li>
+          <li><a className="font-medium text-scratch-motion hover:underline" href="https://scratch-ru.info" target="_blank" rel="noreferrer">scratch-ru.info</a> — русскоязычное сообщество</li>
         </ul>
       </Card>
     </div>
