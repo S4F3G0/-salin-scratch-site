@@ -17,7 +17,10 @@ export default async function PracticePage() {
 
   return (
     <div>
-      <PageHeader title="Практика" description="Практические задания и лабораторные работы. Скачайте шаблоны и сдайте готовый проект." />
+      <PageHeader
+        title="Практика"
+        description="Практические задания и лабораторные работы. Каждое задание выполняется в Scratch 3.0 (онлайн или Desktop). Перед сдачей проверьте: проект запускается по 🏳, нет «зависших» клонов, переменные названы понятно. Файл проекта сохраняйте как Фамилия_Тема.sb3."
+      />
       <div className="space-y-4">
         {practices.length === 0 ? <EmptyState text="Практические работы пока не опубликованы" /> : null}
         {practices.map((practice, index) => {

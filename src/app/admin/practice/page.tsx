@@ -37,6 +37,7 @@ export default async function AdminPracticePage() {
             )))}
           </select>
           <textarea name="description" required rows={3} placeholder="Описание задания" className="rounded border px-3 py-2 md:col-span-2" />
+          <textarea name="body" rows={5} placeholder="Подробное задание (Markdown)" className="rounded border px-3 py-2 md:col-span-2" />
           <textarea name="criteria" rows={3} placeholder="Критерии выполнения" className="rounded border px-3 py-2 md:col-span-2" />
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" name="isPublished" defaultChecked /> Опубликовано

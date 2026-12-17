@@ -47,6 +47,7 @@ export default async function AdminPracticeDetailPage({ params }: { params: Prom
             )))}
           </select>
           <textarea name="description" rows={3} defaultValue={practice.description} required className="rounded border px-3 py-2 md:col-span-2" />
+          <textarea name="body" rows={8} defaultValue={practice.body || ""} placeholder="Подробное задание (Markdown)" className="rounded border px-3 py-2 md:col-span-2" />
           <textarea name="criteria" rows={3} defaultValue={practice.criteria || ""} className="rounded border px-3 py-2 md:col-span-2" />
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" name="isPublished" defaultChecked={practice.isPublished} /> Опубликовано

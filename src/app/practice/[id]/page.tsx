@@ -52,6 +52,13 @@ export default async function PracticeDetailPage({
         <div className="rounded border border-green-200 bg-green-50 p-3 text-sm text-green-800">Работа успешно отправлена.</div>
       ) : null}
 
+      {practice.body ? (
+        <Card>
+          <h2 className="mb-3 font-semibold">Задание</h2>
+          <Markdown>{practice.body}</Markdown>
+        </Card>
+      ) : null}
+
       {practice.criteria ? (
         <Card>
           <h2 className="mb-2 font-semibold">Критерии выполнения</h2>
